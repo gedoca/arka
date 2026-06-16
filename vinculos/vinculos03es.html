@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inteligencia Vincular · Clase 3</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --c-void: #080810;
+    --c-violet: #534AB7;
+    --c-violet-light: #AFA9EC;
+    --c-violet-faint: rgba(83,74,183,0.12);
+    --c-rose: #D4537E;
+    --c-teal: #5DCAA5;
+    --c-amber: #EF9F27;
+    --c-gold: #C9A84C;
+    --c-white: #F2F0EC;
+    --c-offwhite: #E8E5DF;
+    --c-muted: rgba(242,240,236,0.45);
+    --c-ghost: rgba(242,240,236,0.18);
+    --font-display: 'EB Garamond', Georgia, serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--c-void);
+    color: var(--c-white);
+    font-family: var(--font-display);
+    overflow: hidden;
+    cursor: none;
+  }
+
+  #cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--c-amber);
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: difference;
+  }
+
+  #canvas-bg {
+    position: fixed; inset: 0;
+    z-index: 0; pointer-events: none;
+  }
+
+  #deck { position: fixed; inset: 0; z-index: 1; }
+
+  .slide {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 5vw 8vw;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity;
+  }
+
+  .slide.active { opacity: 1; pointer-events: all; }
+
+  .slide .inner > * {
+    opacity: 0; transform: translateY(18px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .slide.active .inner > *:nth-child(1) { opacity:1; transform:none; transition-delay:0.2s; }
+  .slide.active .inner > *:nth-child(2) { opacity:1; transform:none; transition-delay:0.35s; }
+  .slide.active .inner > *:nth-child(3) { opacity:1; transform:none; transition-delay:0.5s; }
+  .slide.active .inner > *:nth-child(4) { opacity:1; transform:none; transition-delay:0.65s; }
+  .slide.active .inner > *:nth-child(5) { opacity:1; transform:none; transition-delay:0.8s; }
+  .slide.active .inner > *:nth-child(6) { opacity:1; transform:none; transition-delay:0.95s; }
+  .slide.active .inner > *:nth-child(7) { opacity:1; transform:none; transition-delay:1.1s; }
+
+  /* ─── Typography ─── */
+  .tag {
+    font-family: var(--font-mono);
+    font-size: clamp(9px, 1.1vw, 11px);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+    margin-bottom: clamp(1.2rem, 2.5vh, 2rem);
+  }
+
+  .display-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.4rem, 6vw, 5rem);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: var(--c-white);
+    margin-bottom: clamp(0.8rem, 2vh, 1.5rem);
+  }
+
+  .display-title em { font-style: italic; color: var(--c-amber); }
+
+  .slide-title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.8rem, 4.5vw, 3.5rem);
+    line-height: 1.1;
+    color: var(--c-white);
+    margin-bottom: clamp(0.8rem, 2vh, 1.5rem);
+  }
+
+  .slide-title em         { font-style: italic; color: var(--c-amber); }
+  .slide-title em.rose    { color: var(--c-rose); }
+  .slide-title em.violet  { color: var(--c-violet-light); }
+  .slide-title em.teal    { color: var(--c-teal); }
+
+  .body {
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    line-height: 1.7;
+    color: var(--c-muted);
+    max-width: 52ch;
+    margin-bottom: clamp(0.8rem, 2vh, 1.5rem);
+  }
+
+  .accent-line {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+    line-height: 1.55;
+    color: var(--c-offwhite);
+    max-width: 52ch;
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--c-amber);
+    margin-bottom: clamp(0.8rem, 2vh, 1.5rem);
+  }
+
+  .accent-line.rose   { border-left-color: var(--c-rose); }
+  .accent-line.violet { border-left-color: var(--c-violet-light); }
+  .accent-line.teal   { border-left-color: var(--c-teal); }
+
+  .quote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    line-height: 1.5;
+    color: var(--c-amber);
+    margin-bottom: 0.3rem;
+  }
+
+  .quote.rose   { color: var(--c-rose); }
+  .quote.violet { color: var(--c-violet-light); }
+
+  .quote-autor {
+    font-family: var(--font-mono);
+    font-size: clamp(9px, 1vw, 11px);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+  }
+
+  /* ─── Lista vertical ─── */
+  .cap-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7px;
+    max-width: 70ch;
+    margin-bottom: clamp(0.8rem, 2vh, 1.5rem);
+  }
+
+  .cap-item {
+    font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+    color: rgba(242,240,236,0.65);
+    line-height: 1.4;
+    padding: 0.6rem 1.1rem;
+    border: 0.5px solid var(--c-ghost);
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .cap-item::before           { content: '— '; color: var(--c-amber); }
+  .cap-item.rose::before      { color: var(--c-rose); }
+  .cap-item.violet::before    { color: var(--c-violet-light); }
+  .cap-item.teal::before      { color: var(--c-teal); }
+
+  /* ─── Pregunta box ─── */
+  .pregunta {
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+    color: var(--c-white);
+    line-height: 1.55;
+    max-width: 52ch;
+    padding: 1.1rem 1.4rem;
+    border: 0.5px solid rgba(239,159,39,0.35);
+    border-radius: 2px;
+    background: rgba(239,159,39,0.05);
+  }
+
+  .pregunta.rose {
+    border-color: rgba(212,83,126,0.35);
+    background: rgba(212,83,126,0.05);
+  }
+
+  /* ─── Pregunta central ─── */
+  .slide-q {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .pregunta-grande {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    color: var(--c-white);
+    line-height: 1.25;
+    max-width: 24ch;
+    letter-spacing: -0.01em;
+  }
+
+  .pregunta-grande em       { color: var(--c-amber); font-style: italic; }
+  .pregunta-grande em.rose  { color: var(--c-rose); }
+  .pregunta-grande em.teal  { color: var(--c-teal); }
+
+  /* ─── Comparación 2 cols ─── */
+  .two-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: clamp(0.8rem, 2vh, 1.5rem);
+    max-width: 68ch;
+  }
+
+  .col-block {
+    padding: 1rem 1.2rem;
+    border: 0.5px solid var(--c-ghost);
+    border-radius: 2px;
+  }
+
+  .col-block .col-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .col-block .col-rows { display: flex; flex-direction: column; gap: 6px; }
+
+  .col-block .col-row {
+    font-size: clamp(0.88rem, 1.2vw, 1rem);
+    line-height: 1.45;
+    color: var(--c-offwhite);
+    padding-left: 0.8rem;
+    border-left: 1.5px solid var(--c-ghost);
+  }
+
+  .col-block.tech .col-row  { border-left-color: var(--c-violet-light); }
+  .col-block.vinc .col-row  { border-left-color: var(--c-amber); }
+
+  /* ─── Ejercicio slide ─── */
+  .ejercicio-box {
+    max-width: 60ch;
+    border: 0.5px solid rgba(239,159,39,0.3);
+    border-radius: 2px;
+    background: rgba(239,159,39,0.04);
+    padding: 1.4rem 1.6rem;
+    margin-bottom: clamp(0.8rem, 2vh, 1.5rem);
+  }
+
+  .ejercicio-header {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--c-amber);
+    margin-bottom: 1rem;
+    opacity: 0.8;
+  }
+
+  .ejercicio-pregunta {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    color: var(--c-offwhite);
+    line-height: 1.6;
+    margin-bottom: 0.7rem;
+  }
+
+  .ejercicio-pregunta:last-child { margin-bottom: 0; }
+
+  .ejercicio-linea {
+    width: 100%;
+    border: none;
+    border-bottom: 0.5px solid rgba(242,240,236,0.1);
+    margin: 0.5rem 0 1rem;
+  }
+
+  /* ─── Tags ─── */
+  .tags {
+    display: flex; flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: clamp(0.8rem, 2vh, 1.5rem);
+  }
+
+  .pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 4px 12px;
+    border: 0.5px solid var(--c-ghost);
+    border-radius: 99px;
+    color: var(--c-muted);
+  }
+
+  /* ─── Portada ─── */
+  #s0 { justify-content: center; align-items: flex-start; }
+
+  #s0 .class-label {
+    font-family: var(--font-mono);
+    font-size: clamp(9px, 1vw, 11px);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+    margin-bottom: 1rem;
+  }
+
+  #s0 .class-subtitle {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1rem, 1.6vw, 1.3rem);
+    color: var(--c-muted);
+    margin-top: 1.2rem;
+    max-width: 44ch;
+    line-height: 1.55;
+  }
+
+  .section-rule {
+    width: 40px; height: 0.5px;
+    background: var(--c-ghost);
+    margin-bottom: clamp(1rem, 2vh, 1.8rem);
+  }
+
+  /* ─── Nav ─── */
+  #nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4vw;
+    border-top: 0.5px solid var(--c-ghost);
+  }
+
+  .nav-dots { display: flex; gap: 10px; align-items: center; }
+
+  .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--c-ghost);
+    border: none; cursor: none;
+    transition: background 0.3s, transform 0.3s;
+    padding: 0;
+  }
+
+  .dot.on { background: var(--c-amber); transform: scale(1.6); }
+
+  #counter {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.12em;
+    color: var(--c-muted);
+  }
+
+  .arrow-btns { display: flex; gap: 8px; }
+
+  .arr {
+    width: 36px; height: 36px;
+    border: 0.5px solid var(--c-ghost);
+    background: transparent; color: var(--c-white);
+    font-size: 15px; cursor: none; border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .arr:hover {
+    border-color: var(--c-amber);
+    background: rgba(239,159,39,0.08);
+  }
+
+  #hint {
+    position: fixed; bottom: 5.5rem; right: 4vw;
+    font-family: var(--font-mono); font-size: 10px;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--c-muted); opacity: 1;
+    transition: opacity 1.5s; pointer-events: none; z-index: 200;
+  }
+
+  #hint.gone { opacity: 0; }
+
+  /* ─── Círculo central animado (slide ilusión) ─── */
+  .centro-wrap {
+    position: relative;
+    width: clamp(120px, 16vw, 180px);
+    height: clamp(120px, 16vw, 180px);
+    margin-bottom: clamp(1rem, 2vh, 1.5rem);
+    flex-shrink: 0;
+  }
+
+  .centro-canvas {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+  }
+
+  /* ─── 3 preguntas finales stack ─── */
+  .pregunta-stack {
+    display: flex; flex-direction: column;
+    gap: 10px; max-width: 60ch;
+  }
+
+  .pregunta-item {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+    color: var(--c-white);
+    line-height: 1.5;
+    padding: 0.85rem 1.2rem;
+    border: 0.5px solid rgba(239,159,39,0.25);
+    border-radius: 2px;
+    background: rgba(239,159,39,0.04);
+  }
+
+  .pregunta-item .num {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--c-amber);
+    display: block;
+    margin-bottom: 0.3rem;
+    opacity: 0.7;
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<canvas id="canvas-bg"></canvas>
+
+<div id="deck">
+
+  <!-- ══ PORTADA ══ -->
+  <div class="slide active" id="s0">
+    <div class="inner">
+      <div class="class-label">Clase 3 · Inteligencia Vincular</div>
+      <div class="display-title">La ilusión de<br>ser el <em>Centro</em></div>
+      <div class="section-rule"></div>
+      <div class="class-subtitle">Mente tecnológica y mente vincular.<br>Desidentificación como camino.</div>
+    </div>
+  </div>
+
+  <!-- ══ S1: Dos mentes ══ -->
+  <div class="slide" id="s1">
+    <div class="inner">
+      <div class="tag">01 · Clase 3 — Distinción central</div>
+      <div class="slide-title">Mente <em class="violet">tecnológica</em><br>vs. mente <em>vincular</em></div>
+      <div class="two-cols">
+        <div class="col-block tech">
+          <div class="col-label">Mente tecnológica</div>
+          <div class="col-rows">
+            <div class="col-row">Resuelve problemas</div>
+            <div class="col-row">Busca eficiencia</div>
+            <div class="col-row">Separa sujeto y objeto</div>
+            <div class="col-row">Opera sobre el entorno</div>
+            <div class="col-row">Se ubica en el centro</div>
+          </div>
+        </div>
+        <div class="col-block vinc">
+          <div class="col-label">Mente vincular</div>
+          <div class="col-rows">
+            <div class="col-row">Habita tensiones</div>
+            <div class="col-row">Busca presencia</div>
+            <div class="col-row">Se sabe parte del campo</div>
+            <div class="col-row">Es transformada por el entorno</div>
+            <div class="col-row">Se descentraliza</div>
+          </div>
+        </div>
+      </div>
+      <div class="accent-line violet">La mente tecnológica no es mala. Es insuficiente para el vínculo.</div>
+    </div>
+  </div>
+
+  <!-- ══ S2: La ilusión ══ -->
+  <div class="slide" id="s2">
+    <div class="inner">
+      <div class="tag">02 · Clase 3</div>
+      <div class="slide-title">La ilusión de ser<br>el <em>Centro</em></div>
+      <div class="body">Operamos como si el mundo girara alrededor de nuestra percepción, nuestros tiempos, nuestras necesidades. No como egoísmo consciente — sino como punto de partida invisible.</div>
+      <div class="accent-line">Creemos que vemos la realidad. En verdad, vemos desde nuestra posición.</div>
+      <div class="quote rose">"La relación es el fundamento de la percepción."</div>
+      <div class="quote-autor">— Carutti</div>
+    </div>
+  </div>
+
+  <!-- ══ S3: Egoísmo vincular ══ -->
+  <div class="slide" id="s3">
+    <div class="inner">
+      <div class="tag">03 · Clase 3</div>
+      <div class="slide-title"><em class="rose">Egoísmo</em> vincular</div>
+      <div class="body">No es el egoísmo del que quiere todo para sí. Es el de quien, sin saberlo, organiza el vínculo desde su propio eje: su interpretación, su ritmo, su necesidad de sentido.</div>
+      <div class="cap-grid">
+        <div class="cap-item rose">Interpretar al otro desde mi marco</div>
+        <div class="cap-item rose">Esperar que el otro responda a mis tiempos</div>
+        <div class="cap-item rose">Sentir que mi lectura del vínculo es la correcta</div>
+        <div class="cap-item rose">Confundir mi incomodidad con un problema del otro</div>
+      </div>
+      <div class="accent-line rose">El egoísmo vincular no se corrige con buena voluntad. Se corrige con descentramiento.</div>
+    </div>
+  </div>
+
+  <!-- ══ PAUSA: pregunta ══ -->
+  <div class="slide slide-q" id="sp1">
+    <div class="inner" style="display:flex;flex-direction:column;align-items:center">
+      <div class="tag" style="text-align:center;margin-bottom:clamp(2rem,5vh,4rem)">Pausa · Reconocimiento</div>
+      <div class="pregunta-grande">¿En qué momentos<br>organizás el vínculo<br>desde <em>tu</em> eje<br>sin advertirlo?</div>
+    </div>
+  </div>
+
+  <!-- ══ S4: Desidentificación ══ -->
+  <div class="slide" id="s4">
+    <div class="inner">
+      <div class="tag">04 · Clase 3</div>
+      <div class="slide-title"><em class="teal">Desidentificación</em><br>como camino</div>
+      <div class="body">Desidentificarse no es borrarse. Es soltar temporalmente la certeza de saber quién se es, para que el vínculo pueda informar algo nuevo.</div>
+      <div class="accent-line teal">No es pérdida de identidad. Es flexibilización del yo para que el campo pueda hablar.</div>
+      <div class="tags">
+        <span class="pill">soltar el rol</span>
+        <span class="pill">suspender el juicio</span>
+        <span class="pill">tolerar no saber</span>
+        <span class="pill">dejar que el otro sorprenda</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ S5: Ejercicio en parejas ══ -->
+  <div class="slide" id="s5">
+    <div class="inner">
+      <div class="tag">05 · Clase 3 — Ejercicio en parejas</div>
+      <div class="slide-title">¿Qué idea de mí<br>se fue <em>construyendo</em>?</div>
+      <div class="ejercicio-box">
+        <div class="ejercicio-header">Ejercicio · En parejas · Exploración oral</div>
+        <div class="ejercicio-pregunta">¿Qué idea de mí mismo/a se fue construyendo desde siempre en mis vínculos?</div>
+        <hr class="ejercicio-linea">
+        <div class="ejercicio-pregunta">¿Qué se abre si abandono esa imagen, aunque sea por un momento?</div>
+      </div>
+      <div class="body" style="margin-bottom:0">Hablar en parejas, sin buscar la respuesta correcta. La pregunta es para dejarse mover, no para resolverse.</div>
+    </div>
+  </div>
+
+  <!-- ══ S6: 3 preguntas finales ══ -->
+  <div class="slide" id="s6">
+    <div class="inner">
+      <div class="tag">06 · Clase 3 — Cierre</div>
+      <div class="slide-title">Las preguntas<br>que abren el <em>campo</em></div>
+      <div class="pregunta-stack">
+        <div class="pregunta-item">
+          <span class="num">01</span>
+          La pregunta no es qué pierdo. Es <em style="font-style:italic;color:var(--c-amber)">¿qué gano si dejo de ser yo?</em>
+        </div>
+        <div class="pregunta-item">
+          <span class="num">02</span>
+          ¿Qué nuevos vínculos me habilitaría dejar de ser el centro?
+        </div>
+        <div class="pregunta-item">
+          <span class="num">03</span>
+          ¿Quién soy cuando el vínculo me transforma?
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ S7: Pregunta de cierre ══ -->
+  <div class="slide slide-q" id="s7">
+    <div class="inner" style="display:flex;flex-direction:column;align-items:center">
+      <div class="tag" style="text-align:center;margin-bottom:clamp(2rem,5vh,4rem)">Pregunta de cierre</div>
+      <div class="pregunta-grande">¿Qué <em class="teal">ganás</em><br>si dejás de<br>ser <em class="rose">vos</em>?</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Nav -->
+<div id="nav">
+  <div class="nav-dots" id="navDots"></div>
+  <span id="counter">1 / 8</span>
+  <div class="arrow-btns">
+    <button class="arr" id="prev">&#8592;</button>
+    <button class="arr" id="next">&#8594;</button>
+  </div>
+</div>
+
+<div id="hint">Cursores ← →</div>
+
+<script>
+// ─── Cursor ───
+const curEl = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  curEl.style.left = e.clientX + 'px';
+  curEl.style.top  = e.clientY + 'px';
+});
+
+// ─── Background veins ───
+const canvas = document.getElementById('canvas-bg');
+const ctx    = canvas.getContext('2d');
+let W, H;
+
+function resize() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Vein {
+  constructor(opts = {}) {
+    this.x        = opts.x ?? Math.random() * W;
+    this.y        = opts.y ?? Math.random() * H;
+    this.angle    = opts.angle ?? Math.random() * Math.PI * 2;
+    this.speed    = 0.35 + Math.random() * 0.5;
+    this.noiseOff = Math.random() * 1000;
+    this.points   = [{x: this.x, y: this.y}];
+    this.hue      = Math.random() < 0.55 ? 'amber'
+                  : Math.random() < 0.5  ? 'violet' : 'rose';
+    this.alpha    = 0.04 + Math.random() * 0.08;
+    this.width    = 0.3 + Math.random() * 0.7;
+    this.jitter   = 0.5 + Math.random() * 1.1;
+    this.turnRate = (Math.random() - 0.5) * 0.07;
+    this.segments = 0;
+    this.maxSegments = 80 + Math.floor(Math.random() * 120);
+  }
+
+  step(t) {
+    if (this.segments >= this.maxSegments) return;
+    const noise =
+      Math.sin(t * 0.0007 + this.noiseOff) * 0.04 +
+      Math.sin(t * 0.003  + this.noiseOff * 1.3) * 0.022 +
+      Math.sin(t * 0.011  + this.noiseOff * 0.7) * 0.014;
+    this.angle += this.turnRate + noise + (Math.random() - 0.5) * 0.03 * this.jitter;
+    this.x += Math.cos(this.angle) * this.speed;
+    this.y += Math.sin(this.angle) * this.speed;
+    this.points.push({x: this.x, y: this.y});
+    this.segments++;
+  }
+
+  draw() {
+    if (this.points.length < 2) return;
+    const cols = { amber: '#C9A84C', violet: '#7F77DD', rose: '#D4537E' };
+    ctx.save();
+    ctx.globalAlpha = this.alpha;
+    ctx.strokeStyle = cols[this.hue];
+    ctx.lineWidth   = this.width;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(this.points[0].x, this.points[0].y);
+    for (let i = 1; i < this.points.length; i++) {
+      ctx.lineTo(
+        this.points[i].x + (Math.random()-0.5)*0.4,
+        this.points[i].y + (Math.random()-0.5)*0.4
+      );
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  done() {
+    const p = this.points[this.points.length-1];
+    return this.segments >= this.maxSegments ||
+      p.x < -60 || p.x > W+60 || p.y < -60 || p.y > H+60;
+  }
+}
+
+// ─── Orbital particles: centro illusion ───
+// A slow orbiting system visible as ambient background on s2
+// Many particles circle a drifting center point, reinforcing
+// the "centrism illusion" theme.
+class Orbiter {
+  constructor() { this.reset(); }
+  reset() {
+    this.angle  = Math.random() * Math.PI * 2;
+    this.radius = 60 + Math.random() * (Math.min(W,H) * 0.28);
+    this.speed  = (0.0003 + Math.random() * 0.0006) * (Math.random()<0.5?1:-1);
+    this.r      = 1 + Math.random() * 2;
+    this.alpha  = 0.06 + Math.random() * 0.14;
+    this.col    = Math.random() < 0.6 ? '#C9A84C' : '#AFA9EC';
+  }
+  step() { this.angle += this.speed; }
+  draw(cx, cy) {
+    const x = cx + Math.cos(this.angle) * this.radius;
+    const y = cy + Math.sin(this.angle) * this.radius;
+    ctx.save();
+    ctx.globalAlpha = this.alpha;
+    ctx.fillStyle   = this.col;
+    ctx.beginPath();
+    ctx.arc(x, y, this.r, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+const veins    = [];
+const orbiters = Array.from({length: 28}, () => new Orbiter());
+const MAX_VEINS = 11;
+
+for (let i = 0; i < MAX_VEINS; i++) veins.push(new Vein());
+
+// sparks
+const sparks = Array.from({length: 28}, () => {
+  const s = makeSpark();
+  s.life = Math.floor(Math.random() * s.maxLife);
+  return s;
+});
+
+function makeSpark() {
+  return {
+    x: Math.random()*W, y: Math.random()*H,
+    r: 0.5 + Math.random()*1.2,
+    alpha: 0, targetAlpha: 0.07 + Math.random()*0.18,
+    life: 0, maxLife: 120 + Math.random()*180,
+    col: ['#C9A84C','#AFA9EC','#D4537E'][Math.floor(Math.random()*3)],
+  };
+}
+
+let mouseX = W/2, mouseY = H/2;
+let frameCount = 0;
+document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+
+// drifting center for orbiters — moves very slowly
+let oCx = W*0.5, oCy = H*0.5;
+let oCvx = 0.15, oCvy = 0.09;
+
+function animate(t) {
+  requestAnimationFrame(animate);
+  frameCount++;
+
+  ctx.fillStyle = 'rgba(8,8,16,0.022)';
+  ctx.fillRect(0, 0, W, H);
+
+  // drift orbiter center
+  oCx += oCvx; oCy += oCvy;
+  if (oCx < W*0.25||oCx > W*0.75) oCvx *= -1;
+  if (oCy < H*0.25||oCy > H*0.75) oCvy *= -1;
+
+  // orbiters (always running, very faint)
+  orbiters.forEach(o => { o.step(); o.draw(oCx, oCy); });
+
+  // veins
+  for (let i = veins.length-1; i >= 0; i--) {
+    veins[i].step(t); veins[i].draw();
+    if (veins[i].done()) veins.splice(i, 1);
+  }
+  if (frameCount % 26 === 0 && veins.length < MAX_VEINS) {
+    const near = Math.random() < 0.3;
+    veins.push(new Vein({
+      x: near ? mouseX+(Math.random()-0.5)*60 : Math.random()*W,
+      y: near ? mouseY+(Math.random()-0.5)*60 : Math.random()*H,
+    }));
+  }
+
+  // sparks
+  sparks.forEach((s, i) => {
+    s.life++;
+    const p = s.life/s.maxLife;
+    s.alpha = p < 0.2  ? (p/0.2)*s.targetAlpha
+            : p > 0.7  ? ((1-p)/0.3)*s.targetAlpha
+            : s.targetAlpha;
+    ctx.save(); ctx.globalAlpha = s.alpha;
+    ctx.fillStyle = s.col;
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+    if (s.life >= s.maxLife) Object.assign(sparks[i], makeSpark());
+  });
+
+  // mouse pulse
+  if (frameCount % 3 === 0) {
+    const pulse = (Math.sin(t*0.001)+1)*0.5;
+    ctx.save();
+    ctx.globalAlpha = 0.012*pulse;
+    ctx.strokeStyle = '#C9A84C';
+    ctx.lineWidth   = 0.5;
+    ctx.beginPath();
+    ctx.arc(mouseX, mouseY, 40+pulse*20, 0, Math.PI*2);
+    ctx.stroke();
+    ctx.restore();
+  }
+}
+animate(0);
+
+// ─── Slides ───
+const slides  = Array.from(document.querySelectorAll('.slide'));
+const total   = slides.length;
+let current   = 0;
+
+const dotsEl    = document.getElementById('navDots');
+const counterEl = document.getElementById('counter');
+
+const dots = slides.map((_, i) => {
+  const d = document.createElement('button');
+  d.className = 'dot' + (i===0?' on':'');
+  d.setAttribute('aria-label','Slide '+(i+1));
+  d.addEventListener('click', () => goTo(i));
+  dotsEl.appendChild(d);
+  return d;
+});
+
+function goTo(n) {
+  slides[current].classList.remove('active');
+  dots[current].classList.remove('on');
+  current = (n+total)%total;
+  slides[current].classList.add('active');
+  dots[current].classList.add('on');
+  counterEl.textContent = (current+1)+' / '+total;
+  for (let i=0;i<3;i++) veins.push(new Vein({
+    x: Math.random()*W, y: Math.random()*H,
+    angle: Math.random()*Math.PI*2,
+  }));
+}
+
+document.getElementById('prev').addEventListener('click', () => goTo(current-1));
+document.getElementById('next').addEventListener('click', () => goTo(current+1));
+document.addEventListener('keydown', e => {
+  if (e.key==='ArrowRight'||e.key==='ArrowDown') goTo(current+1);
+  if (e.key==='ArrowLeft' ||e.key==='ArrowUp')   goTo(current-1);
+});
+
+setTimeout(() => document.getElementById('hint').classList.add('gone'), 4000);
+</script>
+</body>
+</html>
