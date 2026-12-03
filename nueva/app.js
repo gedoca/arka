@@ -1,0 +1,99 @@
+// ARKA 2027 · nueva web (versión de prueba)
+
+// Agenda 2027. tipo: auto = presencial de autoconocimiento, retiro, forma = formación
+const AGENDA = [
+  { fecha: '3 y 4 de abril', mes: 'Abr', tipo: 'auto', nombre: 'Biografía',
+    texto: 'La puerta de entrada al autoconocimiento: recorrer la propia historia para reconocer de dónde venimos y qué traemos.' },
+  { fecha: '24 y 25 de abril', mes: 'Abr', tipo: 'forma', nombre: 'Técnicas expresivas y supresivas',
+    texto: 'Herramientas gestálticas para acompañar la expresión, el contacto y lo que emerge en sesión.' },
+  { fecha: '21 al 23 de mayo', mes: 'May', tipo: 'retiro', nombre: 'Meditación y respiración holotrópica',
+    texto: 'Un retiro para explorar la consciencia a través de la respiración, la meditación y el trabajo grupal.' },
+  { fecha: '19 y 20 de junio', mes: 'Jun', tipo: 'forma', nombre: 'Técnicas integrativas',
+    texto: 'Cómo ayudar a integrar lo vivido: cierre de procesos, elaboración y puentes hacia la vida cotidiana.' },
+  { fecha: '7 y 8 de agosto', mes: 'Ago', tipo: 'auto', nombre: 'Ego y máscara',
+    texto: 'Sombra, máscaras y heridas primarias: lo que mostramos, lo que escondemos y lo que eso nos cuesta.' },
+  { fecha: '28 y 29 de agosto', mes: 'Ago', tipo: 'forma', nombre: 'Técnicas contemplativas',
+    texto: 'La meditación y la presencia como recursos del acompañante y como herramientas para la sesión.' },
+  { fecha: '25 y 26 de septiembre', mes: 'Sep', tipo: 'auto', nombre: 'Consciencia corporal y emocional',
+    texto: 'Percibir cómo se expresa lo que somos en el cuerpo y en las emociones, y asumir esa vivencia encarnada.' },
+  { fecha: '23 y 24 de octubre', mes: 'Oct', tipo: 'forma', nombre: 'Técnicas psicocorporales',
+    texto: 'Danza, movimiento y teatro como herramientas terapéuticas.' },
+  { fecha: '19 al 21 de noviembre', mes: 'Nov', tipo: 'retiro', nombre: 'Caracteres y eneagrama',
+    texto: 'Los caracteres y los eneatipos como mapas para comprender la personalidad, vividos en un retiro.' },
+  { fecha: '21 al 23 de enero de 2028', mes: 'Ene', tipo: 'retiro', nombre: 'Cicloritual',
+    texto: 'Ritual de integración en estados ampliados de consciencia. Cierre del camino de autoconocimiento. Requiere entrevista previa y haber hecho antes al menos un retiro o dos módulos.' },
+  { fecha: '12 y 13 de febrero de 2028', mes: 'Feb', tipo: 'forma', nombre: 'Encuadre y supervisión',
+    texto: 'Cierre de formación: presentación de trabajos finales y encuadre del trabajo como acompañante.' }
+];
+
+const ETIQUETAS = { auto: 'Autoconocimiento', retiro: 'Retiro', forma: 'Formación' };
+
+function pintarAgenda() {
+  const lista = document.getElementById('linea-tiempo');
+  if (!lista) return;
+  lista.innerHTML = AGENDA.map(m => `
+    <li class="encuentro encuentro-${m.tipo}" data-tipo="${m.tipo}">
+      <div class="encuentro-mes" aria-hidden="true">${m.mes}</div>
+      <div class="encuentro-cuerpo">
+        <p class="encuentro-meta"><span class="chip chip-${m.tipo}">${ETIQUETAS[m.tipo]}</span> ${m.fecha}</p>
+        <h3>${m.nombre}</h3>
+        <p>${m.texto}</p>
+      </div>
+    </li>`).join('');
+}
+
+function filtrosAgenda() {
+  const botones = document.querySelectorAll('.filtro');
+  botones.forEach(b => b.addEventListener('click', () => {
+    botones.forEach(x => x.classList.toggle('activo', x === b));
+    const f = b.dataset.filtro;
+    document.querySelectorAll('.encuentro').forEach(e => {
+      e.hidden = !(f === 'todos' || e.dataset.tipo === f);
+    });
+  }));
+}
+
+function menuMovil() {
+  const boton = document.getElementById('menu-movil');
+  const menu = document.getElementById('menu');
+  boton.addEventListener('click', () => {
+    const abierto = menu.classList.toggle('abierto');
+    boton.setAttribute('aria-expanded', abierto);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('abierto');
+    boton.setAttribute('aria-expanded', 'false');
+  }));
+}
+
+function cabeceraAlBajar() {
+  const cab = document.getElementById('cabecera');
+  const actualizar = () => cab.classList.toggle('solida', window.scrollY > 40);
+  window.addEventListener('scroll', actualizar, { passive: true });
+  actualizar();
+}
+
+// El botón de cada camino arma el mensaje de WhatsApp con el camino elegido
+function botonesCaminos() {
+  const wa = document.getElementById('boton-whatsapp');
+  document.querySelectorAll('[data-camino]').forEach(a => a.addEventListener('click', () => {
+    const msg = `Hola! Me interesa el ${a.dataset.camino} del programa 2027 de ARKA.`;
+    wa.href = 'https://wa.me/573213094499?text=' + encodeURIComponent(msg);
+  }));
+}
+
+function notasEquipo() {
+  const boton = document.getElementById('toggle-notas');
+  boton.addEventListener('click', () => {
+    const ver = document.body.classList.toggle('ver-notas');
+    boton.textContent = ver ? 'Ocultar notas' : 'Ver notas del equipo';
+    boton.setAttribute('aria-pressed', ver);
+  });
+}
+
+pintarAgenda();
+filtrosAgenda();
+menuMovil();
+cabeceraAlBajar();
+botonesCaminos();
+notasEquipo();
