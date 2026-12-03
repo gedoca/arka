@@ -97,17 +97,19 @@ p { margin: 0 0 1em; }
 .menu-movil { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
 .menu-movil span { display: block; width: 26px; height: 2px; background: #fff; margin: 6px 0; border-radius: 2px; }
 
-/* Hero: foto grupal con la marca arriba, sobre un velo violeta */
-.hero { position: relative; height: 100vh; min-height: 560px; background: var(--violeta); overflow: hidden; }
+/* Hero: foto grupal oscurecida con el logo encima, como la portada anterior */
+.hero { position: relative; height: 100vh; min-height: 560px; background: var(--violeta); overflow: hidden; display: grid; place-items: center; }
 .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 62%; }
 .hero::after {
   content: ''; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(41,4,61,.88) 0%, rgba(41,4,61,.55) 30%, rgba(41,4,61,.05) 55%, rgba(41,4,61,0) 80%, rgba(41,4,61,.45) 100%);
+  background: radial-gradient(ellipse at center, rgba(25,3,38,.55) 0%, rgba(25,3,38,.72) 70%), rgba(41,4,61,.2);
 }
-.hero-marca { position: absolute; z-index: 1; left: 0; right: 0; top: 92px; text-align: center; color: #fff; }
-.hero-marca img { width: 64px; height: auto; margin: 0 auto 6px; }
-.hero-marca h1 { color: #fff; font-weight: 800; font-size: clamp(2.4rem, 5vw, 3.6rem); letter-spacing: .08em; margin: 0; line-height: 1; }
-.hero-marca p { font-family: var(--f-nav); text-transform: uppercase; letter-spacing: .18em; font-size: clamp(.75rem, 1.4vw, 1rem); margin: .5rem 0 0; }
+.hero-marca { position: relative; z-index: 1; text-align: center; color: #fff; padding-top: 60px; }
+.hero-marca img { width: clamp(220px, 30vw, 380px); height: auto; margin: 0 auto; filter: drop-shadow(0 4px 18px rgba(0,0,0,.35)); }
+.hero-marca p {
+  font-family: 'Montserrat', var(--f-nav); font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
+  font-size: clamp(.95rem, 2vw, 1.5rem); margin: 1rem 0 0; text-shadow: 0 2px 10px rgba(0,0,0,.5);
+}
 
 /* Banda de anuncio violeta */
 .banda-anuncio { background: var(--violeta); color: #fff; text-align: center; padding: 56px 0 60px; }
@@ -308,8 +310,8 @@ details .nota { margin-left: 32px; }
   .encuentro-cuerpo { padding: 16px 18px; }
   .testimonio { padding: 28px 22px; }
   .hero { height: 62vh; min-height: 420px; }
-  .hero-marca { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .hero::after { background: linear-gradient(180deg, rgba(41,4,61,.6) 0%, rgba(41,4,61,0) 25%, rgba(41,4,61,0) 80%, rgba(41,4,61,.4) 100%); }
+  .hero-marca { padding: 50px 16px 0; }
+  .hero-marca p { font-size: .8rem; letter-spacing: .04em; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
