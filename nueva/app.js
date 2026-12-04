@@ -1,5 +1,9 @@
 // ARKA 2027 · nueva web (versión de prueba)
 
+// Enlace al Google Form de preinscripción. Mientras esté vacío,
+// los botones de preinscripción llevan a la sección de contacto.
+const FORM_PREINSCRIPCION = '';
+
 // Agenda 2027. tipo: auto = presencial de autoconocimiento, retiro, forma = formación
 const AGENDA = [
   { fecha: '3 y 4 de abril', mes: 'Abr', tipo: 'auto', nombre: 'Biografía',
@@ -73,13 +77,14 @@ function cabeceraAlBajar() {
   actualizar();
 }
 
-// El botón de cada camino arma el mensaje de WhatsApp con el camino elegido
-function botonesCaminos() {
-  const wa = document.getElementById('boton-whatsapp');
-  document.querySelectorAll('[data-camino]').forEach(a => a.addEventListener('click', () => {
-    const msg = `Hola! Me interesa el ${a.dataset.camino} del programa 2027 de ARKA.`;
-    wa.href = 'https://wa.me/573213094499?text=' + encodeURIComponent(msg);
-  }));
+// Botones de preinscripción: abren el Google Form cuando esté el enlace
+function botonesPreinscripcion() {
+  if (!FORM_PREINSCRIPCION) return;
+  document.querySelectorAll('.link-preinscripcion').forEach(a => {
+    a.href = FORM_PREINSCRIPCION;
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
 }
 
 function notasEquipo() {
@@ -95,5 +100,5 @@ pintarAgenda();
 filtrosAgenda();
 menuMovil();
 cabeceraAlBajar();
-botonesCaminos();
+botonesPreinscripcion();
 notasEquipo();
