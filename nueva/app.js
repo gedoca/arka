@@ -2,7 +2,7 @@
 
 // Enlace al Google Form de preinscripción. Mientras esté vacío,
 // los botones de preinscripción llevan a la sección de contacto.
-const FORM_PREINSCRIPCION = '';
+const FORM_PREINSCRIPCION = 'https://docs.google.com/forms/d/e/1FAIpQLScazBfXyHV2ueL9klJ8u8G-ydIKBNRN-0Q2q1ynQn61AwsD2A/viewform?usp=header';
 
 // Agenda 2027. tipo: auto = presencial de autoconocimiento, retiro, forma = formación
 const AGENDA = [

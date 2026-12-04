@@ -154,8 +154,10 @@ p { margin: 0 0 1em; }
 .caminos h2 { color: #fff; }
 .tarjetas-caminos { display: grid; grid-template-columns: 1fr 1.08fr 1fr; gap: 24px; align-items: stretch; margin-top: 2.4rem; }
 .camino { display: flex; flex-direction: column; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.25); border-radius: var(--radio); padding: 32px 28px; }
+.tarjetas-caminos.cuatro { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.cuatro .camino { padding: 28px 22px; }
 .camino-destacado { background: #fff; color: var(--texto); border-color: #fff; transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,.3); }
-.camino-destacado h3 { color: var(--violeta-titulo); }
+.camino.camino-destacado h3 { color: var(--violeta-titulo); }
 .camino-tag { font-family: var(--f-nav); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--celeste); margin: 0 0 .4rem; }
 .camino-destacado .camino-tag { color: var(--violeta-medio); }
 .camino h3 { font-size: 1.4rem; color: #fff; }
@@ -276,7 +278,9 @@ details .nota { margin-left: 32px; }
 }
 
 /* Responsive */
-@media (max-width: 1080px) { .menu a:not(.boton) { padding: 6px 8px; } }
+@media (max-width: 1080px) {
+  .tarjetas-caminos.cuatro { grid-template-columns: 1fr 1fr; }
+  .cuatro .camino-destacado { transform: none; } .menu a:not(.boton) { padding: 6px 8px; } }
 @media (max-width: 900px) {
   .menu-movil { display: block; position: relative; z-index: 2; }
   .menu {
@@ -288,7 +292,7 @@ details .nota { margin-left: 32px; }
   .menu a:not(.boton):hover { background: var(--lila-claro); }
   .menu .boton { margin: 10px 0 0; border-color: var(--violeta); background: var(--violeta); color: #fff; }
   .menu-movil[aria-expanded="true"] span { background: var(--violeta); }
-  .dos-columnas, .tarjetas-caminos, .tipos { grid-template-columns: 1fr; }
+  .dos-columnas, .tarjetas-caminos, .tarjetas-caminos.cuatro, .tipos { grid-template-columns: 1fr; }
   .camino-destacado { transform: none; order: -1; }
   .modulo-esquema { grid-template-columns: 1fr; }
   .flecha { height: 32px; }
