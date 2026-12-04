@@ -26,8 +26,8 @@ const AGENDA = [
     texto: 'Los caracteres y los eneatipos como mapas para comprender la personalidad, vividos en un retiro.' },
   { fecha: '21 al 23 de enero de 2028', mes: 'Ene', tipo: 'retiro', nombre: 'Cicloritual',
     texto: 'Ritual de integración en estados ampliados de consciencia. Cierre del camino de autoconocimiento. Requiere entrevista previa y haber hecho antes al menos un retiro o dos módulos.' },
-  { fecha: '12 y 13 de febrero de 2028', mes: 'Feb', tipo: 'forma', nombre: 'Encuadre y supervisión',
-    texto: 'Cierre de formación: presentación de trabajos finales y encuadre del trabajo como acompañante.' }
+  { fecha: '12 y 13 de febrero de 2028', mes: 'Feb', tipo: 'forma', nombre: 'Supervisión a mitad de camino, diseño y encuadre',
+    texto: 'Cierre del primer año de formación: supervisión de la práctica, encuadre del trabajo como acompañante y diseño del trabajo final que se presenta al terminar el segundo año.' }
 ];
 
 const ETIQUETAS = { auto: 'Autoconocimiento', retiro: 'Retiro', forma: 'Formación' };
