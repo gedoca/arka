@@ -325,3 +325,45 @@ details .nota { margin-left: 32px; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* Subpágina de módulos */
+.banda-pagina { padding: 150px 0 50px; }
+.banda-pagina h1 { color: #fff; font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: .4em; }
+.filtros-mod { margin: 1.4rem 0 0; }
+.filtros-mod + .filtros-mod { margin-top: .7rem; }
+.filtro-mod, .filtro-tipo {
+  font-family: var(--f-nav); font-size: .82rem; font-weight: 500; cursor: pointer; padding: .45em 1.1em; border-radius: 4px;
+  border: 1px solid rgba(255,255,255,.5); background: transparent; color: #fff;
+}
+.filtro-mod.activo, .filtro-tipo.activo, .filtro-mod:hover, .filtro-tipo:hover { background: #fff; color: var(--violeta); }
+.modulos-anio:nth-of-type(odd) { background: var(--gris-fondo); }
+.modulos-anio[hidden], .mod[hidden] { display: none; }
+.grilla-mod { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.mod { background: #fff; border-radius: var(--radio); box-shadow: var(--sombra); padding: 24px 26px; border-top: 4px solid var(--violeta-medio); display: flex; flex-direction: column; }
+.mod-retiro { border-top-color: var(--violeta); }
+.mod-forma { border-top-color: var(--petroleo-medio); }
+.mod-extra { border-top-color: var(--celeste); }
+.mod-cabeza { display: flex; gap: 16px; align-items: center; margin-bottom: 12px; }
+.mod-cabeza .encuentro-mes { flex: none; width: 56px; height: 56px; border: 0; font-size: .85rem; }
+.mod-retiro .encuentro-mes { background: var(--violeta); }
+.mod-forma .encuentro-mes { background: var(--petroleo-medio); }
+.mod-extra .encuentro-mes { background: var(--celeste); color: var(--violeta); }
+.mod h3 { margin: 0; font-size: 1.2rem; }
+.mod .encuentro-meta { margin-bottom: .2rem; }
+.chip-extra { background: var(--celeste); color: var(--violeta); }
+.mod-desc { font-size: .95rem; color: var(--texto-suave); }
+.mod-datos { margin: auto 0 0; border-top: 1px solid #ece7f0; padding-top: 12px; font-size: .88rem; }
+.mod-datos > div { display: grid; grid-template-columns: 110px 1fr; gap: 10px; margin-bottom: 6px; }
+.mod-datos dt { font-family: var(--f-nav); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--violeta-medio); padding-top: 2px; }
+.mod-datos dd { margin: 0; }
+.mod-datos ul { margin: 0; padding-left: 1.1em; }
+.contacto-corto { text-align: center; }
+.contacto-corto p { color: var(--texto-suave); }
+.boton-linea-oscura { border-color: var(--violeta); color: var(--violeta); }
+.boton-linea-oscura:hover { background: var(--violeta); color: #fff; }
+.agenda-mas { text-align: center; margin-top: 1.6rem; }
+@media (max-width: 800px) {
+  .grilla-mod { grid-template-columns: 1fr; }
+  .mod-datos > div { grid-template-columns: 1fr; gap: 2px; }
+  .banda-pagina { padding-top: 130px; }
+}
