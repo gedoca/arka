@@ -367,3 +367,5 @@ details .nota { margin-left: 32px; }
   .mod-datos > div { grid-template-columns: 1fr; gap: 2px; }
   .banda-pagina { padding-top: 130px; }
 }
+
+.tentativa { font-style: italic; color: var(--texto-suave); font-weight: 400; }
