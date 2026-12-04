@@ -47,7 +47,7 @@ function pintarAgenda() {
 }
 
 function filtrosAgenda() {
-  const botones = document.querySelectorAll('.filtro');
+  const botones = document.querySelectorAll('#agenda .filtro');
   botones.forEach(b => b.addEventListener('click', () => {
     botones.forEach(x => x.classList.toggle('activo', x === b));
     const f = b.dataset.filtro;
