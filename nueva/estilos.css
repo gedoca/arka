@@ -375,3 +375,30 @@ details .nota { margin-left: 32px; }
 .circulo-aviso p { color: rgba(255,255,255,.88); margin: 0; }
 .circulo-aviso .nota { color: #5a4710; }
 .mod-martes { font-size: .82rem; color: var(--violeta-medio); font-family: var(--f-nav); margin: -4px 0 10px; }
+
+/* Subpágina de becas */
+.grilla-pago { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.pago { background: #fff; border-radius: var(--radio); box-shadow: var(--sombra); padding: 24px; border-top: 4px solid var(--violeta-medio); }
+.pago p { margin: 0; font-size: .93rem; color: var(--texto-suave); }
+.becas-sentido { background: var(--gris-fondo); }
+.lista-becas { max-width: 820px; margin: 2rem auto 0; padding-left: 1.2em; }
+.lista-becas li { margin-bottom: .5rem; }
+.criterios { background: var(--gris-fondo); }
+.tabla-criterios { width: 100%; max-width: 900px; margin: 0 auto 1rem; border-collapse: collapse; background: #fff; box-shadow: var(--sombra); border-radius: var(--radio); overflow: hidden; }
+.tabla-criterios th { background: var(--violeta); color: #fff; text-align: left; padding: 12px 16px; font-family: var(--f-nav); font-weight: 500; font-size: .85rem; }
+.tabla-criterios td { padding: 12px 16px; border-top: 1px solid #ece7f0; font-size: .93rem; vertical-align: top; }
+.tabla-criterios td:first-child { font-weight: 600; color: var(--violeta-titulo); white-space: nowrap; }
+.tabla-criterios td:last-child { font-family: var(--f-titulo); font-weight: 700; color: var(--violeta-medio); text-align: right; }
+.criterios .chico { text-align: center; }
+.compromisos { align-items: start; }
+.calendario-becas { list-style: none; padding: 0; margin: 0; }
+.calendario-becas li { padding: 12px 0 12px 18px; border-left: 3px solid var(--lila-claro); position: relative; }
+.calendario-becas span { display: block; font-family: var(--f-nav); font-weight: 600; color: var(--violeta-medio); font-size: .9rem; }
+.pasos-postular { padding-left: 1.2em; }
+.pasos-postular li { margin-bottom: .8rem; }
+.hero-acciones.izquierda { justify-content: flex-start; margin-top: 1.4rem; }
+@media (max-width: 900px) {
+  .grilla-pago { grid-template-columns: 1fr 1fr; }
+  .tabla-criterios td:first-child { white-space: normal; }
+}
+@media (max-width: 560px) { .grilla-pago { grid-template-columns: 1fr; } }
