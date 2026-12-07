@@ -402,3 +402,4 @@ details .nota { margin-left: 32px; }
   .tabla-criterios td:first-child { white-space: normal; }
 }
 @media (max-width: 560px) { .grilla-pago { grid-template-columns: 1fr; } }
+.caminos-pie a { color: var(--celeste); }
