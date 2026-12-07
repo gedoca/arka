@@ -369,3 +369,9 @@ details .nota { margin-left: 32px; }
 }
 
 .tentativa { font-style: italic; color: var(--texto-suave); font-weight: 400; }
+
+.circulo-aviso { margin-top: 32px; background: var(--violeta); color: #fff; border-radius: var(--radio); padding: 26px 30px; }
+.circulo-aviso h3 { color: #fff; margin-bottom: .4em; }
+.circulo-aviso p { color: rgba(255,255,255,.88); margin: 0; }
+.circulo-aviso .nota { color: #5a4710; }
+.mod-martes { font-size: .82rem; color: var(--violeta-medio); font-family: var(--f-nav); margin: -4px 0 10px; }
