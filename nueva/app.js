@@ -89,6 +89,7 @@ function botonesPreinscripcion() {
 
 function notasEquipo() {
   const boton = document.getElementById('toggle-notas');
+  if (!boton) return;
   boton.addEventListener('click', () => {
     const ver = document.body.classList.toggle('ver-notas');
     boton.textContent = ver ? 'Ocultar notas' : 'Ver notas del equipo';
