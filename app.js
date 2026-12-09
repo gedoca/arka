@@ -1,4 +1,4 @@
-// ARKA 2027 · nueva web (versión de prueba)
+// ARKA 2027 · sitio web
 
 // Enlace al Google Form de preinscripción. Mientras esté vacío,
 // los botones de preinscripción llevan a la sección de contacto.
