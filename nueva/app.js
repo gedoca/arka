@@ -6,8 +6,8 @@ const FORM_PREINSCRIPCION = 'https://docs.google.com/forms/d/e/1FAIpQLScazBfXyHV
 
 // Agenda 2027. tipo: auto = presencial de autoconocimiento, retiro, forma = formación
 const AGENDA = [
-  { fecha: '3 y 4 de abril', mes: 'Abr', tipo: 'auto', nombre: 'Ego y máscara',
-    texto: 'Máscaras, mecanismos de defensa y heridas primarias: lo que mostramos, lo que escondemos y lo que eso nos cuesta.' },
+  { fecha: '2 al 4 de abril', mes: 'Abr', tipo: 'auto', nombre: 'Ego y máscara',
+    texto: 'Empezamos el viernes 2 con un encuentro presencial para conocernos. Máscaras, mecanismos de defensa y heridas primarias: lo que mostramos, lo que escondemos y lo que eso nos cuesta.' },
   { fecha: '30 de abril al 2 de mayo', mes: 'May', tipo: 'retiro', nombre: 'Caracteres y eneagrama',
     texto: 'Los caracteres y los eneatipos como mapas para comprender la personalidad, vividos en un retiro que incluye su integración.' },
   { fecha: '22 y 23 de mayo', mes: 'May', tipo: 'forma', nombre: 'Técnicas contemplativas',
