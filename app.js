@@ -52,7 +52,7 @@ function filtrosAgenda() {
     botones.forEach(x => x.classList.toggle('activo', x === b));
     const f = b.dataset.filtro;
     document.querySelectorAll('.encuentro').forEach(e => {
-      e.hidden = !(f === 'todos' || e.dataset.tipo === f);
+      e.hidden = !(f === 'todos' || e.dataset.tipo === f || (f === 'auto' && e.dataset.tipo === 'retiro'));
     });
   }));
 }
