@@ -209,7 +209,7 @@ p { margin: 0 0 1em; }
 /* Títulos */
 .titulos { background: var(--gris-fondo); }
 .foto-marco { margin: 0; border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra); aspect-ratio: 4 / 5; }
-.foto-marco img { width: 100%; height: 100%; object-fit: cover; }
+.foto-marco img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .lista-titulos { padding-left: 1.2em; }
 .lista-titulos li { margin-bottom: .5rem; }
 .titulos h3 { margin-top: 1.4rem; }
