@@ -406,3 +406,6 @@ details .nota { margin-left: 32px; }
 .reconocimiento { margin-top: 28px; border: 1px solid rgba(142,196,221,.45); border-radius: var(--radio); padding: 24px 30px; }
 .reconocimiento h3 { color: var(--celeste); margin: 0 0 .4em; }
 .reconocimiento p { color: rgba(255,255,255,.88); margin: 0; }
+.precio-pp { font-size: .95rem; margin: .35rem 0 0; color: var(--celeste); }
+.precio-pp strong { font-size: 1.15rem; }
+.camino-destacado .precio-pp { color: var(--violeta-medio); }
