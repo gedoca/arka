@@ -429,7 +429,7 @@
     let anio = 'todos', tipo = 'todos';
     const aplicar = () => {
       document.querySelectorAll('.mod').forEach(m => {
-        m.hidden = !((anio === 'todos' || m.dataset.anio === anio) && (tipo === 'todos' || m.dataset.tipo === tipo));
+        m.hidden = !((anio === 'todos' || m.dataset.anio === anio) && (tipo === 'todos' || m.dataset.tipo === tipo || (tipo === 'auto' && m.dataset.tipo === 'retiro')));
       });
       document.querySelectorAll('.modulos-anio').forEach(s => {
         s.hidden = !s.querySelector('.mod:not([hidden])');
