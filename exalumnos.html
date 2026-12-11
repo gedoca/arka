@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Página oculta: solo para quienes hicieron el primer año de ARKA en 2026. No está en el menú ni en los buscadores. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tu segundo año en ARKA · Grupo 2026</title>
+  <meta name="description" content="El segundo año de formación de ARKA para quienes hicieron el primer año en 2026.">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Raleway:wght@500;600;700;800&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    /* Solo para esta página */
+    .hero-sub { font-family: var(--f-nav); color: var(--celeste); letter-spacing: .14em; text-transform: uppercase; font-size: .85rem; margin-top: 1.2rem; }
+    .hero-marca h1.visible { position: static; width: auto; height: auto; clip: auto; color: #fff; font-size: clamp(2rem, 5vw, 3.4rem); text-transform: none; margin: 1.2rem 0 0; }
+    .bienvenida p.destacado { font-family: var(--f-titulo); font-size: 1.2rem; font-weight: 600; color: var(--violeta-titulo); line-height: 1.5; }
+    .tarjetas-dos { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: stretch; max-width: 980px; margin: 0 auto; }
+    .tarjetas-dos .camino-destacado { transform: none; }
+    .camino .detalle { display: block; font-size: .82rem; opacity: .75; }
+    .camino-destacado .detalle { color: var(--texto-suave); opacity: 1; }
+    .precio-doble.claro span { color: #fff; }
+    .regalo { margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.18); font-size: .9rem; color: rgba(255,255,255,.85); }
+    .dos-dias { list-style: none; margin: 0; padding: 0; }
+    .dos-dias li { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid #e6e0ec; }
+    .dos-dias li:first-child { border-top: 0; }
+    .dos-dias strong { font-family: var(--f-nav); font-weight: 600; color: var(--violeta-medio); font-size: .9rem; }
+    .colaborar { background: var(--gris-fondo); }
+    .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 1.6rem; }
+    .opcion { background: #fff; border-radius: var(--radio); box-shadow: var(--sombra); padding: 24px 26px; border-top: 4px solid var(--violeta-medio); }
+    .opcion-retiro { border-top-color: var(--violeta); }
+    .opcion h3 { margin-bottom: .8rem; }
+    .opcion ul { list-style: none; margin: 0; padding: 0; }
+    .opcion li { padding: 8px 0; border-top: 1px solid #ece7f0; font-size: .95rem; }
+    .opcion li:first-child { border-top: 0; }
+    .opcion li span { display: block; font-size: .82rem; color: var(--texto-suave); }
+    .camino-titulo { background: #fff; }
+    .etapas { list-style: none; margin: 0 auto; padding: 0; max-width: 900px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; counter-reset: etapa; }
+    .etapa { position: relative; background: var(--gris-fondo); border-radius: var(--radio); padding: 28px 24px 24px; }
+    .etapa-ahora { background: var(--violeta); }
+    .etapa-ahora h3, .etapa-ahora p, .etapa-ahora li { color: #fff; }
+    .etapa .cuando { font-family: var(--f-nav); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--violeta-medio); margin-bottom: .3rem; }
+    .etapa-ahora .cuando { color: var(--celeste); }
+    .etapa ul { margin: .4rem 0 0; padding-left: 1.1em; font-size: .92rem; }
+    .etapa p { font-size: .93rem; }
+    .aclaracion { max-width: 760px; margin: 2rem auto 0; text-align: center; }
+    @media (max-width: 900px) {
+      .tarjetas-dos, .opciones, .etapas { grid-template-columns: 1fr; }
+      .dos-dias li { grid-template-columns: 1fr; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="cabecera" id="cabecera">
+    <a href="#inicio" class="logo" aria-label="Volver al comienzo">
+      <img src="img/logo-blanco.png" alt="" width="40" height="37">
+      <span>ARKA</span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Esta página">
+      <a href="#paquete">Tu paquete</a>
+      <a href="#agenda">Agenda</a>
+      <a href="#circulos">Círculos</a>
+      <a href="#colaborar">Colaborar</a>
+      <a href="#titulo">El título</a>
+      <a href="#contacto" class="boton boton-sol boton-chico">Quiero seguir</a>
+    </nav>
+    <button class="menu-movil" id="menu-movil" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- INICIO -->
+    <section class="hero" id="inicio">
+      <img src="img/grupo-jardin.jpg" alt="Grupo de ARKA reunido en el jardín durante un encuentro">
+      <div class="hero-marca">
+        <img src="img/logo-blanco.png" alt="" width="500" height="465">
+        <p class="hero-sub">Para quienes hicieron el primer año en 2026</p>
+        <h1 class="visible">Tu segundo año en ARKA</h1>
+      </div>
+    </section>
+
+    <section class="banda-anuncio">
+      <div class="contenedor">
+        <h2>Ya hiciste el camino hacia adentro. Ahora aprendes a acompañar.</h2>
+        <p>Este año te proponemos un segundo año de formación pensado para ti: los módulos de formación como acompañante, los círculos del grupo y la experiencia de volver a los encuentros que viviste, esta vez del otro lado, como colaborador o colaboradora. Hasta el 17 de enero inclusive tienes <strong>7% de descuento por pronto pago</strong>.</p>
+        <div class="hero-acciones">
+          <a href="#paquete" class="boton boton-linea">Ver el paquete</a>
+          <a href="#contacto" class="boton boton-linea">Quiero seguir</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- BIENVENIDA -->
+    <section class="seccion bienvenida">
+      <div class="contenedor dos-columnas">
+        <div>
+          <p class="etiqueta">Lo que ya recorriste</p>
+          <h2>Tu proceso de 2026 es la base de todo lo que sigue</h2>
+          <p class="destacado">Durante 2026 te miraste por dentro: tu cuerpo, tus máscaras, tu carácter, tu historia familiar, los estados ampliados de consciencia. Ese recorrido es justamente lo que te permite ahora sostener el proceso de otra persona.</p>
+          <p>Desde 2027, ARKA cambia de forma. Ya no son dos años cerrados: es un recorrido que cada persona arma con módulos y retiros, y al que se puede entrar en cualquier momento del año. Para ustedes, que ya hicieron el proceso de autoconocimiento, armamos un paquete que va directo a la formación como acompañante y que reconoce todo lo que ya vivieron.</p>
+          <p>No hay formación técnica sin proceso personal. Ustedes ya hicieron esa parte. Ahora toca la otra.</p>
+        </div>
+        <figure class="foto-marco">
+          <img src="img/acompanamiento.jpg" alt="Práctica de acompañamiento corporal en un presencial de ARKA" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- PAQUETE -->
+    <section class="seccion caminos" id="paquete">
+      <div class="contenedor">
+        <p class="etiqueta etiqueta-clara">Segundo año · Grupo 2026</p>
+        <h2>Qué incluye tu segundo año</h2>
+        <div class="tarjetas-dos">
+          <article class="camino camino-destacado">
+            <p class="camino-tag">Abril 2027 a febrero 2028</p>
+            <h3>Formación como acompañante</h3>
+            <ul>
+              <li>4 presenciales de formación<span class="detalle">Técnicas contemplativas, expresivas y supresivas, psicocorporales e integrativas.</span></li>
+              <li>Supervisión a mitad de camino, diseño y encuadre<span class="detalle">En febrero de 2028. Ahí diseñas tu trabajo final.</span></li>
+              <li>La clase virtual previa y la sesión de supervisión de cada módulo</li>
+              <li>Los círculos de acompañamiento del grupo<span class="detalle">El martes de la semana de cada encuentro, desde mayo.</span></li>
+              <li>Tu colaboración en un presencial de autoconocimiento y en un retiro que ya viviste<span class="detalle">Es parte de tu práctica y uno de los requisitos del título. No pagas el módulo: solo tu alojamiento y tus comidas.</span></li>
+            </ul>
+            <p class="precio">$6.200.000</p>
+            <p class="precio-pp">Pronto pago <strong>$5.766.000</strong> hasta el 17&nbsp;de&nbsp;enero inclusive</p>
+            <p class="precio-nota">COP, IVA incluido.</p>
+            <p class="precio-pronto">Pronto pago o cuotas mensuales</p>
+            <a class="boton boton-sol" href="#contacto">Quiero seguir</a>
+          </article>
+          <article class="camino">
+            <p class="camino-tag">Beneficio de tu paquete</p>
+            <h3>Módulos sueltos con 20% de descuento</h3>
+            <ul>
+              <li>Si tomas el paquete de formación, tienes 20% de descuento en cualquier presencial de autoconocimiento o retiro del año, como participante</li>
+              <li>Con su clase virtual y su sesión posterior</li>
+              <li>Ideal para hacer alguno que todavía no hayas vivido</li>
+            </ul>
+            <p class="precio-doble claro"><span>$960.000</span><small>cada presencial</small><span>$1.600.000</span><small>cada retiro</small></p>
+            <p class="precio-nota">COP, IVA incluido. El retiro suelto incluye alojamiento y alimentación.</p>
+          </article>
+        </div>
+        <p class="caminos-pie">Puedes pagar con 7% de descuento hasta el 17 de enero inclusive, o en cuotas mensuales con un interés que depende de la cantidad de cuotas. <a href="becas.html#formas-de-pago">Ver formas de pago</a>.</p>
+      </div>
+    </section>
+
+    <!-- AGENDA DE FORMACIÓN -->
+    <section class="seccion agenda" id="agenda">
+      <div class="contenedor">
+        <p class="etiqueta">Tu agenda de formación</p>
+        <h2>Cinco encuentros para aprender a acompañar</h2>
+        <p class="intro">Cada módulo tiene una clase virtual un martes de la semana anterior, el fin de semana presencial en Bogotá (sábado y domingo, de 9 a.m. a 6 p.m.) y una sesión de supervisión un martes posterior. Los martes son de 7:15 a 9:15 p.m.</p>
+        <ol class="linea-tiempo">
+          <li class="encuentro encuentro-forma">
+            <div class="encuentro-mes" aria-hidden="true">May</div>
+            <div class="encuentro-cuerpo">
+              <p class="encuentro-meta"><span class="chip chip-forma">Formación</span> 22 y 23 de mayo de 2027 · María Paulina Rubio</p>
+              <h3>Técnicas contemplativas</h3>
+              <p class="mod-martes">Clase: martes 11 may · Círculo: martes 18 may · Supervisión: martes 1 jun</p>
+              <p>La meditación y la presencia como recursos del acompañante y como herramientas para la sesión.</p>
+            </div>
+          </li>
+          <li class="encuentro encuentro-forma">
+            <div class="encuentro-mes" aria-hidden="true">Ago</div>
+            <div class="encuentro-cuerpo">
+              <p class="encuentro-meta"><span class="chip chip-forma">Formación</span> 21 y 22 de agosto de 2027 · Nicolás Velásquez</p>
+              <h3>Técnicas expresivas y supresivas</h3>
+              <p class="mod-martes">Clase: martes 10 ago · Círculo: martes 17 ago · Supervisión: martes 31 ago</p>
+              <p>Herramientas gestálticas para acompañar la expresión, el contacto y lo que emerge en sesión.</p>
+            </div>
+          </li>
+          <li class="encuentro encuentro-forma">
+            <div class="encuentro-mes" aria-hidden="true">Nov</div>
+            <div class="encuentro-cuerpo">
+              <p class="encuentro-meta"><span class="chip chip-forma">Formación</span> 6 y 7 de noviembre de 2027 · María Paulina Rubio</p>
+              <h3>Técnicas psicocorporales</h3>
+              <p class="mod-martes">Clase: martes 26 oct · Círculo: martes 2 nov · Supervisión: martes 9 nov</p>
+              <p>Danza, movimiento y teatro como herramientas terapéuticas.</p>
+            </div>
+          </li>
+          <li class="encuentro encuentro-forma">
+            <div class="encuentro-mes" aria-hidden="true">Ene</div>
+            <div class="encuentro-cuerpo">
+              <p class="encuentro-meta"><span class="chip chip-forma">Formación</span> 22 y 23 de enero de 2028 · Nicolás Velásquez</p>
+              <h3>Técnicas integrativas</h3>
+              <p class="mod-martes">Clase: martes 11 ene · Círculo: martes 18 ene · Supervisión: martes 1 feb</p>
+              <p>Cómo ayudar a integrar lo vivido: cierre de procesos, elaboración y puentes hacia la vida cotidiana.</p>
+            </div>
+          </li>
+          <li class="encuentro encuentro-forma">
+            <div class="encuentro-mes" aria-hidden="true">Feb</div>
+            <div class="encuentro-cuerpo">
+              <p class="encuentro-meta"><span class="chip chip-forma">Formación</span> 19 y 20 de febrero de 2028 · Equipo de mentores</p>
+              <h3>Supervisión a mitad de camino, diseño y encuadre</h3>
+              <p class="mod-martes">Clase: martes 8 feb · Círculo: martes 15 feb · Supervisión: martes 29 feb</p>
+              <p>Supervisión grupal de la práctica, encuadre del trabajo como acompañante (límites, ética, derivación) y diseño del trabajo final que presentarás al terminar la formación.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="agenda-mas"><a class="boton boton-linea-oscura" href="modulos.html">Ver todos los módulos</a></p>
+      </div>
+    </section>
+
+    <!-- CÍRCULOS -->
+    <section class="seccion" id="circulos">
+      <div class="contenedor dos-columnas">
+        <figure class="foto-marco">
+          <img src="img/sala-circulo.jpg" alt="Sala preparada en círculo para un encuentro de ARKA" loading="lazy">
+        </figure>
+        <div>
+          <p class="etiqueta">Incluido en tu paquete</p>
+          <h2>Los círculos: el lugar donde el grupo se sostiene</h2>
+          <p>Te sumas a los círculos de acompañamiento del grupo, el martes de la semana de cada encuentro, de 7:15 a 9:15 p.m., a partir de mayo.</p>
+          <p>No es una clase. Es un espacio para verse, mirarse, decir cómo está cada uno en su proceso y ser testigo de los demás. Para quien se está formando como acompañante, es también una escuela en sí misma: ahí se aprende a escuchar sin arreglar, a sostener sin invadir y a dejarse ver.</p>
+          <p>Y es el lugar donde se encuentran quienes recién empiezan con quienes ya recorrieron un año. Tu presencia ahí también es un regalo para el grupo nuevo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLABORAR -->
+    <section class="seccion colaborar" id="colaborar">
+      <div class="contenedor">
+        <p class="etiqueta">Del otro lado del círculo</p>
+        <h2>Vuelve a un encuentro que ya viviste, esta vez como colaborador</h2>
+        <p class="intro">Te invitamos a colaborar en al menos un presencial de autoconocimiento y un retiro que ya hayas vivido como participante. Ahí ves cómo se prepara un encuentro, cómo se sostiene un grupo y qué hace el equipo cuando algo se mueve. Los colaboradores participan de las clases y de los encuentros de preparación con los mentores. Cada presencial y cada retiro recibe hasta 2 colaboradores, y los lugares los coordinamos contigo. Como colaborador no pagas el módulo: solo cubres tu alojamiento y tus comidas.</p>
+        <div class="opciones">
+          <article class="opcion">
+            <h3>Presenciales de autoconocimiento de 2027</h3>
+            <ul>
+              <li>Ego y máscara<span>2 al 4 de abril · Nicolás Velásquez</span></li>
+              <li>Consciencia corporal y emocional<span>26 y 27 de junio · María Paulina Rubio</span></li>
+              <li>Sistémica y constelaciones familiares<span>16 y 17 de octubre · Angélica García</span></li>
+            </ul>
+          </article>
+          <article class="opcion opcion-retiro">
+            <h3>Retiros de 2027</h3>
+            <ul>
+              <li>Caracteres y eneagrama<span>30 de abril al 2 de mayo · German Doin · en 2026 lo viviste como presencial</span></li>
+              <li>Meditación y respiración holotrópica<span>17 al 19 de septiembre · María Paulina Rubio y Rafael García</span></li>
+              <li>Cicloritual<span>26 al 28 de noviembre · German Doin y Angélica García</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EL CAMINO AL TÍTULO -->
+    <section class="seccion camino-titulo" id="titulo">
+      <div class="contenedor">
+        <p class="etiqueta">Hacia el título</p>
+        <h2>Tu camino hasta ser Acompañante de procesos transpersonales</h2>
+        <p class="intro">La formación se completa en dos tramos. Este paquete cubre el de 2027. En 2028 vienen otros módulos de formación, que también forman parte del camino hacia el título.</p>
+        <ol class="etapas">
+          <li class="etapa">
+            <p class="cuando">2026 · Hecho</p>
+            <h3>Tu primer año</h3>
+            <p>El proceso de autoconocimiento: presenciales, retiros y círculos de integración.</p>
+          </li>
+          <li class="etapa etapa-ahora">
+            <p class="cuando">Abril 2027 a febrero 2028 · Este paquete</p>
+            <h3>Formación, círculos y colaboración</h3>
+            <p>Los 5 encuentros de formación, los círculos del grupo y tu colaboración en un presencial y un retiro. En febrero diseñas tu trabajo final.</p>
+          </li>
+          <li class="etapa">
+            <p class="cuando">Abril 2028 a febrero 2029 · Fechas tentativas</p>
+            <h3>Los módulos de formación de 2028</h3>
+            <ul>
+              <li>Desaprender: las 7 cualidades del acompañante</li>
+              <li>Técnicas de terapia de grupo</li>
+              <li>Técnicas en estados ampliados</li>
+              <li>Técnicas en sexualidad, vínculos y no monogamias</li>
+              <li>Encuadre y supervisión: trabajos finales, con la entrega del título</li>
+            </ul>
+          </li>
+        </ol>
+        <p class="aclaracion chico">El título de Acompañante de procesos transpersonales se entrega al completar todos los módulos de formación, presentar el trabajo final y colaborar en al menos un presencial y un retiro. Es una certificación propia de ARKA: no otorga un título oficial en psicología ni habilita para ejercerla.</p>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="seccion contacto" id="contacto">
+      <div class="contenedor dos-columnas">
+        <div>
+          <p class="etiqueta etiqueta-clara">Sigamos</p>
+          <h2>Nos encantaría que sigas caminando con nosotros</h2>
+          <p>Escríbenos por WhatsApp y te contamos cómo inscribirte, cómo pagar y en qué encuentros te gustaría colaborar. Si tienes dudas sobre si es tu momento, también conversemos: para eso estamos.</p>
+          <p>Recuerda que el pronto pago con 7% de descuento vale hasta el 17 de enero inclusive.</p>
+          <div class="acciones-contacto">
+            <a class="boton boton-sol boton-grande" href="https://wa.me/573213094499?text=Hola!%20Hice%20el%20primer%20a%C3%B1o%20de%20ARKA%20en%202026%20y%20quiero%20sumarme%20a%20mi%20segundo%20a%C3%B1o." target="_blank" rel="noopener">Quiero seguir</a>
+          </div>
+          <ul class="datos-contacto">
+            <li><span>WhatsApp</span> +57 321 309 4499 · Diana Rativa</li>
+            <li><span>Instagram</span> <a href="https://www.instagram.com/arkaescuela" target="_blank" rel="noopener">@arkaescuela</a></li>
+          </ul>
+        </div>
+        <figure class="foto-marco foto-marco-clara">
+          <img src="img/celebracion.jpg" alt="Participantes celebrando al cierre de un encuentro de ARKA" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-contenido">
+      <div class="pie-marca">
+        <img src="img/logo-blanco.png" alt="" width="48" height="45">
+        <div><strong>ARKA</strong><br>Escuela de Formación Transpersonal<br>Bogotá, Colombia</div>
+      </div>
+      <nav aria-label="Pie">
+        <a href="index.html">Página principal</a>
+        <a href="modulos.html">Módulos</a>
+        <a href="becas.html">Formas de pago</a>
+      </nav>
+      <p class="pie-copy">© ARKA · Escuela de Formación Transpersonal</p>
+    </div>
+  </footer>
+
+  <a class="whatsapp-flotante" href="https://wa.me/573213094499?text=Hola!%20Hice%20el%20primer%20a%C3%B1o%20de%20ARKA%20en%202026%20y%20quiero%20sumarme%20a%20mi%20segundo%20a%C3%B1o." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg>
+  </a>
+
+  <script src="app.js"></script>
+</body>
+</html>
